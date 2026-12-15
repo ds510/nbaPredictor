@@ -9,9 +9,9 @@ def findRegSeason(start, end):
     for k in range(start, end):
         gameFinder = LeagueGameFinder(season_nullable=f"20{k}-{k + 1}", league_id_nullable='00', season_type_nullable="Regular Season")
         df = gameFinder.get_data_frames()[0]
-        unique = df.drop_duplicates(subset=["GAME_ID"]).copy()
-        ret = pd.concat([ret, unique], axis = 0, ignore_index= True)
-        print(countGames(unique))
+        # unique = df.drop_duplicates(subset=["GAME_ID"]).copy()
+        ret = pd.concat([ret, df], axis = 0, ignore_index= True)
+        print(countGames(df))
     return ret
 
 regGames2125 = findRegSeason(21,26)
@@ -26,12 +26,10 @@ print(regGames2125.head())
 
 # Verification
 
-# For season match count, my season finder function removes the duplicate matches 
-# since there is one for each team's perspective, and my countGames function returns
-# an output of 1230 which is half the expected output, which is correct since 
-# it removes half the perpsectives
+# For match count per seasons should be 30 * 82 = 2460
+# which works now 
 
-# Should be false bc of above
+# Should be true
 hasDuplicates = regGames2125["GAME_ID"].duplicated().any()
 print(hasDuplicates)
 
